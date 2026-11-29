@@ -1,0 +1,460 @@
+
+.invitation-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 16px;
+  background: #f4eee5;
+  color: #383631;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.invitation-intro.is-opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 1.2s;
+}
+
+/* HEADING */
+
+.intro-heading {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  text-align: center;
+  animation: intro-heading-in 0.8s ease both;
+}
+
+.intro-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #b77e6b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.intro-heading h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 4vw, 42px);
+  font-weight: 400;
+}
+
+.intro-heading p {
+  margin: 4px 0 12px;
+  color: #b77e6b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 55px);
+}
+
+.intro-date {
+  display: block;
+  color: #8c8176;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ENVELOPE POSITION AND SIZE */
+
+.intro-envelope-wrapper {
+  position: relative;
+  flex-shrink: 1;
+  width: min(76vw, 390px);
+  height: min(46vh, 480px);
+  height: min(46dvh, 480px);
+  min-height: 270px;
+  margin-top: clamp(20px, 4vh, 38px);
+  margin-bottom: 20px;
+  perspective: 1400px;
+}
+
+.intro-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 20px rgba(75, 57, 45, 0.17));
+}
+
+/* ENVELOPE BACK */
+
+.intro-envelope-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid #c9a995;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,.55), transparent 75%),
+    #e9d9ca;
+}
+
+.intro-ornament {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  color: rgba(165, 119, 99, 0.55);
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 7vw, 65px);
+  letter-spacing: 8px;
+}
+
+.intro-ornament-top {
+  top: 12%;
+}
+
+.intro-ornament-bottom {
+  bottom: 12%;
+  transform: rotate(180deg);
+}
+
+/* INVITATION CARD */
+
+.intro-invitation-card {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  bottom: 5%;
+  width: 90%;
+  height: 90%;
+  box-sizing: border-box;
+  padding: 25px 15px;
+
+  background: #fffdf9;
+  border: 1px solid #dfcabb;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  transform: translateY(0);
+  transition:
+    transform 1.15s cubic-bezier(.2, .75, .25, 1),
+    z-index 0s;
+}
+
+.card-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  margin-bottom: 24px;
+  border: 1px solid #c99b84;
+  border-radius: 50%;
+  color: #b77e6b;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.card-small-text {
+  color: #a98b7b;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.card-names {
+  margin: 17px 0;
+  color: #383631;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 5vw, 38px);
+}
+
+.card-anniversary {
+  color: #b77e6b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.card-card-date {
+  margin-top: 25px;
+  color: #82776e;
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+/* ENVELOPE FOLDS */
+
+.intro-envelope-left,
+.intro-envelope-right,
+.intro-envelope-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.intro-envelope-left {
+  background: linear-gradient(135deg, #e7d4c4, #d8bda9);
+  clip-path: polygon(0 0, 51% 51%, 0 100%);
+}
+
+.intro-envelope-right {
+  background: linear-gradient(225deg, #ead9ca, #d7bca9);
+  clip-path: polygon(100% 0, 49% 51%, 100% 100%);
+}
+
+.intro-envelope-bottom {
+  background: linear-gradient(0deg, #d8bda9, #ead9ca);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+/* ENVELOPE FLAP */
+
+.intro-envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(180deg, #ead9ca, #d8bda9);
+  clip-path: polygon(0 0, 100% 0, 50% 53%);
+  transform-origin: top center;
+  transition: transform 0.85s ease;
+  backface-visibility: visible;
+}
+
+.flap-ornament {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(165, 119, 99, 0.7);
+  font-size: 50px;
+  font-family: Georgia, serif;
+}
+
+/* WAX SEAL */
+
+.intro-wax-seal {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid rgba(255, 224, 190, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c99b64, #95663d 75%);
+
+  box-shadow:
+    0 3px 8px rgba(70, 43, 26, 0.3),
+    inset 0 0 0 3px rgba(91, 54, 31, 0.2);
+
+  color: #f8e4c6;
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* TOUCH INSTRUCTION */
+
+.intro-instruction {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  color: #a77c69;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  animation: instruction-pulse 2s ease-in-out infinite;
+}
+
+.intro-touch-icon {
+  font-size: 23px;
+}
+
+.intro-instruction-line {
+  width: 35px;
+  height: 1px;
+  background: #c99b84;
+}
+
+.intro-footer {
+  position: absolute;
+  bottom: 3%;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 15px;
+
+  color: #aa9b8e;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* OPENING ANIMATION */
+
+/* Move the card above the envelope folds */
+.is-opening .intro-invitation-card {
+  z-index: 8;
+  transform: translateY(-85%);
+}
+
+/* Open the top flap */
+.is-opening .intro-envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* Remove the wax seal */
+.is-opening .intro-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* KEYFRAMES */
+
+@keyframes intro-heading-in {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes instruction-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .intro-envelope-wrapper {
+    width: min(82vw, 370px);
+    height: min(44vh, 430px);
+    height: min(44dvh, 430px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .invitation-intro {
+    padding: 20px 12px;
+  }
+
+  .intro-heading {
+    margin-top: 8px;
+  }
+
+  .intro-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .intro-heading h1 {
+    font-size: 28px;
+  }
+
+  .intro-heading p {
+    font-size: 38px;
+  }
+
+  .intro-envelope-wrapper {
+    width: 84vw;
+    height: 46vh;
+    height: 46dvh;
+    min-height: 280px;
+    max-height: 430px;
+    margin-top: 24px;
+    margin-bottom: 15px;
+  }
+
+  .intro-wax-seal {
+    width: 58px;
+    height: 58px;
+  }
+
+  .intro-instruction {
+    font-size: 9px;
+  }
+
+  .intro-footer {
+    font-size: 7px;
+    line-height: 1.6;
+  }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+  .invitation-intro {
+    padding-top: 12px;
+    padding-bottom: 30px;
+  }
+
+  .intro-heading {
+    margin-top: 0;
+  }
+
+  .intro-heading p {
+    margin: 2px 0 7px;
+  }
+
+  .intro-envelope-wrapper {
+    height: 38vh;
+    height: 38dvh;
+    min-height: 230px;
+    margin-top: 15px;
+    margin-bottom: 12px;
+  }
+
+  .intro-instruction {
+    gap: 5px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-heading,
+  .intro-instruction {
+    animation: none;
+  }
+
+  .invitation-intro,
+  .intro-envelope-flap,
+  .intro-invitation-card,
+  .intro-wax-seal {
+    transition-duration: 0.2s;
+  }
+}
