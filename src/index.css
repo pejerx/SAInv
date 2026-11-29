@@ -18,6 +18,25 @@
 
 
 /* ==========================================
+   ADMIN LAYOUT: sidebar stays fixed, only the page content scrolls
+   ========================================== */
+
+.dashboard-shell{height:100vh;min-height:0;overflow:hidden;grid-template-columns:250px minmax(0,1fr)}
+.dashboard-shell>.sidebar{position:sticky;top:0;height:100vh;min-height:0;overflow-y:auto;align-self:start}
+.dashboard-main{height:100vh;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+
+@media(max-width:1000px){
+  .dashboard-shell{grid-template-columns:210px minmax(0,1fr)}
+}
+
+/* Phones: the sidebar becomes a top bar and the whole page scrolls normally */
+@media(max-width:700px){
+  .dashboard-shell{height:auto;min-height:100vh;overflow:visible;display:block}
+  .dashboard-shell>.sidebar{position:sticky;top:0;height:auto;min-height:0;overflow:visible;z-index:30}
+  .dashboard-main{height:auto;min-height:calc(100vh - 70px);overflow:visible}
+}
+
+/* ==========================================
    ANIMATED WEDDING INVITATION
    ========================================== */
 

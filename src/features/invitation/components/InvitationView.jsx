@@ -1,111 +1,102 @@
 import { Link } from 'react-router-dom';
-
-import BackButton from '../../../shared/components/BackButton.jsx';
-import { themeStyle, safeUrl } from '../../../shared/utils/theme.js';
-
 import Reveal from './Reveal.jsx';
 import Marquee from './Marquee.jsx';
 import ParallaxGrid from './ParallaxGrid.jsx';
+import './InvitationView.css';
 
-const initial = (name) => (name || '').trim().charAt(0).toUpperCase();
-
-// --------------------------------------------------
-// HERO
-// --------------------------------------------------
+// Only allow normal web links in buttons coming from editable content.
+const safeUrl = (url) => (/^https?:\/\//i.test((url || '').trim()) ? url.trim() : '');
 
 function Hero({ c }) {
   return (
-    <>
-      <header className="inv-hero" id="top">
-        <Reveal>
-          <p className="eyebrow">{c.eyebrow}</p>
-        </Reveal>
+    <header className="hero">
+      <Reveal><p className="eyebrow">{c.eyebrow}</p></Reveal>
 
-        <Reveal delay={0.1}>
-          <h1>
-            {c.nameOne}
-            <span>&</span>
-            {c.nameTwo}
-          </h1>
-        </Reveal>
+      <Reveal delay={0.1}>
+        <h1 className="names">
+          <span>{c.nameOne}</span>
+          <span className="names-amp">&amp;</span>
+          <span>{c.nameTwo}</span>
+        </h1>
+      </Reveal>
 
-        <Reveal delay={0.2}>
-          <p className="inv-subtitle">{c.subtitle}</p>
-          <p className="inv-date">{c.dateLabel}</p>
-        </Reveal>
+      <Reveal delay={0.2}>
+        <p className="eyebrow">{c.subtitle}</p>
+        <p className="date">{c.dateLabel}</p>
+      </Reveal>
 
-        <div className="hero-ornament">✳</div>
-      </header>
+      {c.intro && (
+        <Reveal delay={0.3}>
+          <p className="muted hero-intro">{c.intro}</p>
+        </Reveal>
+      )}
 
       <Marquee images={c.images} />
-    </>
+    </header>
   );
 }
 
-// --------------------------------------------------
-// SCHEDULE
-// --------------------------------------------------
-
-function Schedule({ scheduleDate, schedule, venue }) {
-  if (!schedule.length && !venue.name) return null;
+function Venue({ venue }) {
   const mapUrl = safeUrl(venue.mapUrl);
+  return (
+    <div className="venue">
+      <h4>{venue.name}</h4>
+      {venue.address && <p className="muted">{venue.address}</p>}
+      {mapUrl && (
+        <a className="inv-btn ghost" href={mapUrl} target="_blank" rel="noreferrer">
+          Get Directions
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Schedule({ c }) {
+  const { schedule, venue, scheduleDate } = c;
+  if (!schedule.length && !venue.name) return null;
 
   return (
-    <section className="inv-section" id="schedule">
+    <section className="section" id="schedule">
       <Reveal>
-        <p className="eyebrow">SAVE THE DATE</p>
-        <h2>The Celebration</h2>
-        {scheduleDate && <p className="section-lead">{scheduleDate}</p>}
-        {venue.name && <p className="section-lead">{venue.name}</p>}
-        {venue.address && <p className="muted pre-line">{venue.address}</p>}
+        <h2 className="label">The Celebration</h2>
+        {scheduleDate && <p className="date small">{scheduleDate}</p>}
       </Reveal>
 
-      <div className="timeline">
-        {schedule.map((item, index) => (
-          <Reveal key={index} delay={index * 0.05}>
-            <article className="timeline-item">
-              <time>{item.time}</time>
-              <div>
+      {schedule.length > 0 ? (
+        <ol className="timeline">
+          {schedule.map((item, i) => (
+            <li key={i}>
+              <Reveal>
+                <p className="time">{item.time}</p>
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
-      {mapUrl && (
-        <a href={mapUrl} target="_blank" rel="noreferrer" className="text-link">
-          Get Directions ↗
-        </a>
+                <p className="muted">{item.description}</p>
+                {i === 0 && venue.name && <Venue venue={venue} />}
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <Reveal><Venue venue={venue} /></Reveal>
       )}
     </section>
   );
 }
 
-// --------------------------------------------------
-// WEDDING PARTY
-// --------------------------------------------------
-
-function WeddingParty({ title, intro, party }) {
-  if (!party.length) return null;
+function Party({ c }) {
+  if (!c.party.length) return null;
 
   return (
-    <section className="inv-section section-alt" id="party">
+    <section className="section" id="party">
       <Reveal>
-        <p className="eyebrow">SURROUNDED BY LOVE</p>
-        {title && <h2>{title}</h2>}
-        {intro && <p className="muted section-intro pre-line">{intro}</p>}
+        {c.partyTitle && <h2 className="title">{c.partyTitle}</h2>}
+        {c.partyIntro && <p className="muted center-intro">{c.partyIntro}</p>}
       </Reveal>
 
-      <div className="people-grid">
-        {party.map((person, index) => (
-          <Reveal key={index} delay={index * 0.05}>
-            <article>
-              <span>✧</span>
-              <b>{person.name}</b>
-              {person.text && <p>{person.text}</p>}
-            </article>
+      <div className="party">
+        {c.party.map((person, i) => (
+          <Reveal key={i} className="party-card">
+            <h3>{person.name}</h3>
+            {person.text && <p className="muted">{person.text}</p>}
           </Reveal>
         ))}
       </div>
@@ -113,56 +104,40 @@ function WeddingParty({ title, intro, party }) {
   );
 }
 
-// --------------------------------------------------
-// GETTING THERE
-// --------------------------------------------------
-
-function GettingThere({ routes }) {
-  if (!routes.length) return null;
+function GettingThere({ c }) {
+  if (!c.gettingThere.length) return null;
 
   return (
-    <section className="inv-section">
-      <Reveal>
-        <p className="eyebrow">A FEW DETAILS</p>
-        <h2>Getting There</h2>
-      </Reveal>
+    <section className="section">
+      <Reveal><h2 className="title">A Few Details</h2></Reveal>
 
-      <div className="detail-grid">
-        {routes.map((route, index) => (
-          <Reveal key={index} delay={index * 0.1}>
-            <article>
-              {route.label && <span className="detail-label">{route.label}</span>}
-              <h3>{route.title}</h3>
-              <p>{route.text}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+      {c.gettingThere.map((route, i) => (
+        <Reveal key={i} className="route">
+          {route.label && <p className="eyebrow">{route.label}</p>}
+          <h3 className="title small">{route.title}</h3>
+          {route.text && <p className="muted">{route.text}</p>}
+        </Reveal>
+      ))}
     </section>
   );
 }
 
-// --------------------------------------------------
-// FAQ
-// --------------------------------------------------
-
-function FAQ({ title, intro, faqs }) {
-  if (!faqs.length) return null;
+function Faq({ c }) {
+  if (!c.faqs.length) return null;
 
   return (
-    <section className="inv-section section-alt">
+    <section className="section">
       <Reveal>
-        <p className="eyebrow">GOOD TO KNOW</p>
-        {title && <h2>{title}</h2>}
-        {intro && <p className="muted section-intro pre-line">{intro}</p>}
+        {c.faqTitle && <h2 className="title">{c.faqTitle}</h2>}
+        {c.faqIntro && <p className="muted center-intro">{c.faqIntro}</p>}
       </Reveal>
 
-      <div className="faq-list">
-        {faqs.map((item, index) => (
-          <Reveal key={index} delay={index * 0.05}>
+      <div className="faq">
+        {c.faqs.map((item, i) => (
+          <Reveal key={i}>
             <details>
               <summary>{item.q}</summary>
-              <p>{item.a}</p>
+              <p className="muted">{item.a}</p>
             </details>
           </Reveal>
         ))}
@@ -171,117 +146,86 @@ function FAQ({ title, intro, faqs }) {
   );
 }
 
-// --------------------------------------------------
-// SHARE PHOTOS
-// --------------------------------------------------
-
-function PhotoShare({ photoShare }) {
-  if (!photoShare.title && !photoShare.text) return null;
-  const url = safeUrl(photoShare.url);
+function PhotoShare({ c }) {
+  const share = c.photoShare;
+  if (!share.title && !share.text) return null;
+  const url = safeUrl(share.url);
 
   return (
-    <section className="inv-section photo-share">
+    <section className="section">
       <Reveal>
-        <p className="eyebrow">CAPTURE THE DAY</p>
-        {photoShare.title && <h2>{photoShare.title}</h2>}
-        {photoShare.text && <p className="muted pre-line">{photoShare.text}</p>}
+        {share.title && <h2 className="title small">{share.title}</h2>}
+        {share.text && <p className="muted center-intro">{share.text}</p>}
         {url && (
-          <a href={url} target="_blank" rel="noreferrer" className="button button-outline">
-            {photoShare.linkLabel || 'Open album'} ↗
-          </a>
+          <div className="center-actions">
+            <a className="inv-btn ghost" href={url} target="_blank" rel="noreferrer">
+              {share.linkLabel || 'Open album'}
+            </a>
+          </div>
         )}
       </Reveal>
     </section>
   );
 }
 
-// --------------------------------------------------
-// RSVP TICKET
-// --------------------------------------------------
+function Ticket({ c }) {
+  const { ticket } = c;
 
-function Ticket({ ticket, ticketCode }) {
   return (
-    <section className="inv-section">
-      <Reveal>
-        <div className="ticket-card">
-          {ticket.intro && <p className="eyebrow">{ticket.intro}</p>}
-          {ticket.line1 && <p>{ticket.line1}</p>}
-          {ticket.line2 && <h2>{ticket.line2}</h2>}
-          {ticket.line3 && <p>{ticket.line3}</p>}
-
-          <Link to="/rsvp" className="button button-dark">
-            {ticket.button || 'Kindly RSVP →'}
-          </Link>
-
-          {ticketCode && <small className="ticket-code">{ticketCode}</small>}
-        </div>
+    <section className="section">
+      <Reveal className="ticket">
+        {c.ticketCode && <p className="barcode">{c.ticketCode}</p>}
+        {ticket.intro && <p className="eyebrow">{ticket.intro}</p>}
+        {ticket.line1 && <p className="ticket-line">{ticket.line1}</p>}
+        {ticket.line2 && <h2 className="title small">{ticket.line2}</h2>}
+        {ticket.line3 && <p className="date small">{ticket.line3}</p>}
+        <hr />
+        <Link to="/rsvp" className="inv-btn solid">{ticket.button || 'Kindly RSVP'}</Link>
+        <p className="barcode">{`${c.nameOne} & ${c.nameTwo}`.toUpperCase()}</p>
       </Reveal>
     </section>
   );
 }
 
-// --------------------------------------------------
-// LOVE STORY
-// --------------------------------------------------
-
-function LoveStory({ story }) {
-  if (!story.title && !story.text) return null;
+function Story({ c }) {
+  if (!c.story.title && !c.story.text) return null;
 
   return (
-    <section className="inv-section section-alt" id="story">
+    <section className="section center">
       <Reveal>
-        <p className="eyebrow">THE YEARS, THE MEMORIES, THE LOVE</p>
-        {story.title && <h2>{story.title}</h2>}
-        {story.text && <p className="story-copy">{story.text}</p>}
+        {c.story.title && <h2 className="title small">{c.story.title}</h2>}
+        {c.story.text && <p className="muted story">{c.story.text}</p>}
       </Reveal>
     </section>
   );
 }
-
-// --------------------------------------------------
-// MAIN INVITATION VIEW
-// --------------------------------------------------
 
 export default function InvitationView({ content: c }) {
-  const monogram = `${initial(c.nameOne)}&${initial(c.nameTwo)}`;
+  const theme = c.theme || {};
+  const style = {
+    '--bg': theme.bg,
+    '--text': theme.text,
+    '--accent': theme.accent,
+    '--card': `color-mix(in srgb, ${theme.bg || '#f7f3ed'} 30%, #fffdf9)`,
+  };
+  const hasImages = c.images.some(Boolean);
 
   return (
-    <div className="invitation-page" style={themeStyle(c.theme)}>
-      <BackButton to="/" />
-
-      <nav className="inv-nav">
-        <a href="#top">{monogram}</a>
-
-        <div>
-          <a href="#schedule">The Day</a>
-          <a href="#party">Our People</a>
-          <a href="#story">Our Story</a>
-          <Link to="/rsvp">RSVP</Link>
-        </div>
-      </nav>
-
+    <main className="invite" style={style}>
       <Hero c={c} />
-
-      <Schedule scheduleDate={c.scheduleDate} schedule={c.schedule} venue={c.venue} />
-
-      <WeddingParty title={c.partyTitle} intro={c.partyIntro} party={c.party} />
-
-      <GettingThere routes={c.gettingThere} />
-
-      <ParallaxGrid images={c.images} />
-
-      <FAQ title={c.faqTitle} intro={c.faqIntro} faqs={c.faqs} />
-
-      <PhotoShare photoShare={c.photoShare} />
-
-      <Ticket ticket={c.ticket} ticketCode={c.ticketCode} />
-
-      <LoveStory story={c.story} />
+      <Schedule c={c} />
+      <Party c={c} />
+      <GettingThere c={c} />
+      {hasImages && <ParallaxGrid images={c.images} />}
+      <Faq c={c} />
+      <PhotoShare c={c} />
+      <Ticket c={c} />
+      <Story c={c} />
 
       <footer className="inv-footer">
-        <p>With love, {c.nameOne} & {c.nameTwo}</p>
+        With love, {c.nameOne} &amp; {c.nameTwo}
         <small>MADE WITH LOVE · {`${c.nameOne} & ${c.nameTwo}`.toUpperCase()}</small>
       </footer>
-    </div>
+    </main>
   );
 }

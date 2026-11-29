@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Digital invitation look (everything is scoped under .invite so it cannot
+   affect the dashboard, the RSVP page or the envelope intro screen).
+   ========================================================================== */
+
+.invite{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;line-height:1.65}
+
+/* Hero */
+.invite .hero{text-align:center;padding:88px 0 40px}
+.invite .eyebrow{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);padding:0 24px;text-align:center}
+.invite .names{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.6rem,15vw,7.5rem);line-height:.95;margin:28px 0;display:flex;flex-direction:column;align-items:center}
+.invite .names-amp{font-size:.55em;color:var(--accent);line-height:1.1}
+.invite .date{font-family:'Cormorant Garamond',serif;font-size:1.9rem;letter-spacing:.18em;margin-top:12px;text-align:center}
+.invite .date.small{font-size:1.3rem}
+.invite .hero-intro{margin:18px auto 0;max-width:500px;padding:0 20px;text-align:center}
+
+/* Headings and sections */
+.invite .title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,7vw,2.8rem);text-align:center;margin-bottom:14px}
+.invite .title.small{font-size:clamp(1.6rem,6vw,2.2rem)}
+.invite .label{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;text-align:center;color:var(--accent)}
+.invite .section{max-width:640px;margin:0 auto;padding:72px 24px}
+.invite .center-intro{text-align:center;max-width:520px;margin:0 auto}
+.invite .center-actions{text-align:center}
+.invite .muted,.invite .ticket-line{white-space:pre-line}
+
+/* Moving photo strip (arch-shaped photos) */
+.invite .marquee{margin-top:56px;overflow:hidden;padding:0;background:transparent}
+.invite .marquee-track{display:flex;align-items:stretch;width:max-content;animation:invite-scroll 38s linear infinite;gap:0}
+.invite .marquee img{width:220px;height:280px;object-fit:cover;margin-right:16px;border-radius:120px 120px 8px 8px;filter:none}
+.invite .marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes invite-scroll{to{transform:translateX(-50%)}}
+
+/* Schedule */
+.invite .timeline{list-style:none;max-width:none;margin:40px 0 0;border-left:1px solid var(--accent);padding-left:28px;text-align:left}
+.invite .timeline li{padding-bottom:36px;position:relative}
+.invite .timeline li:before{content:'';position:absolute;left:-33px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.invite .time{font-size:.75rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.invite .timeline h3,.invite .party h3,.invite .route h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.45rem;margin-bottom:6px}
+.invite .venue{margin-top:20px;padding:20px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:14px}
+.invite .venue h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:4px}
+
+/* Wedding party, getting there */
+.invite .party{display:grid;gap:28px;margin-top:36px}
+.invite .party-card{text-align:center;padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.invite .route{text-align:center;margin-bottom:36px}
+
+/* FAQ */
+.invite .faq{margin-top:32px}
+.invite .faq details{border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:18px 0}
+.invite .faq summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.invite .faq summary:after{content:'+';color:var(--accent)}
+.invite .faq details[open] summary:after{content:'–'}
+.invite .faq details p{margin-top:10px}
+
+/* Buttons (named inv-btn so they never clash with the dashboard .btn buttons) */
+.invite .inv-btn{display:inline-block;text-decoration:none;padding:13px 28px;border-radius:999px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--text);margin-top:22px;transition:.25s;background:transparent;color:inherit}
+.invite .inv-btn.solid{background:var(--text);color:var(--bg)}
+.invite .inv-btn.ghost:hover{background:var(--text);color:var(--bg)}
+
+/* Ticket */
+.invite .ticket{text-align:center;border:1px dashed var(--accent);border-radius:22px;padding:36px 24px;background:color-mix(in srgb,var(--bg) 60%,white)}
+.invite .ticket hr{border:0;border-top:1px dashed var(--accent);margin:24px 0}
+.invite .barcode{font-family:monospace;letter-spacing:.5em;color:var(--accent);font-size:.8rem;margin:6px 0}
+
+/* Story and footer */
+.invite .story{margin-top:12px}
+.invite .inv-footer{background:#34332f;color:#f7f3ed}
+
+/* Parallax photo grid */
+.invite .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto;padding:100px 18px;overflow:hidden}
+.invite .pcol{display:flex;flex-direction:column;gap:14px}
+.invite .pcol:nth-child(2){margin-top:70px}
+.invite .pcol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+
+@media(max-width:700px){
+  .invite .section{padding:65px 18px}
+  .invite .marquee img{width:180px;height:230px}
+  .invite .pgrid{padding:65px 18px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .invite .marquee-track{animation:none}
+  .invite .marquee{overflow-x:auto}
+}

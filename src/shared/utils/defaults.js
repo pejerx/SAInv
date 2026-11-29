@@ -9,14 +9,15 @@ export const defaultContent = {
   nameTwo: 'Rexie',
   subtitle: '25 Years of Love · A Vow Renewal',
   dateLabel: 'December 21, 2026',
-  ticketCode: 'S&R · 25',
+  intro: 'Together is a beautiful place to be.',
+  ticketCode: 'S & R · 25',
 
   theme: { bg: '#f7f3ed', text: '#34332f', accent: '#b87967' },
 
-  // Files in /public are served from the site root (public/1.png -> /1.png).
-  images: ['1', '2', '3', '4', '5', '6'].map((id) => `${import.meta.env.BASE_URL}${id}.png`),
+  // Photos live in public/img/ (public/img/1.png is served as /img/1.png).
+  images: ['1', '2', '3', '4', '5', '6'].map((id) => `${import.meta.env.BASE_URL}img/${id}.png`),
 
-  scheduleDate: 'Monday, December 21, 2026',
+  scheduleDate: 'December 21, 2026',
   schedule: [
     { time: '11:00 AM', title: 'Guest Arrival', description: 'Welcome, find your seats and enjoy the celebration.' },
     { time: '11:30 AM', title: 'Vow Renewal Ceremony', description: 'A special moment as Sherry and Rexie renew their vows.' },
@@ -27,37 +28,33 @@ export const defaultContent = {
   venue: { name: 'Garden of Envy', address: 'Cebu City, Philippines', mapUrl: '' },
 
   partyTitle: 'Our Wedding Party',
-  partyIntro: 'Meet the people who make this celebration even more special.',
+  partyIntro: 'The family and friends standing beside us on this special day.',
   party: [
     { name: 'Add name', text: 'Maid of Honor' },
     { name: 'Add name', text: 'Bridesmaid' },
   ],
 
   gettingThere: [
-    { label: 'Arrival', title: 'Parking', text: 'Please coordinate with the venue for parking assistance.' },
-    { label: 'Dress code', title: 'Attire', text: 'Semi-formal attire' },
+    { label: 'Attire', title: 'Semi-formal attire', text: '' },
+    { label: 'Parking & Arrival', title: 'Please coordinate with the venue for parking assistance.', text: '' },
   ],
 
   faqTitle: 'Frequently Asked Questions',
-  faqIntro: 'Good to know before the big day.',
+  faqIntro: '',
   faqs: [
     { q: 'What time should I arrive?', a: 'Please arrive by 11:00 AM.' },
     { q: 'Can I bring a guest?', a: 'Please follow the guest count confirmed in your invitation.' },
   ],
 
-  photoShare: {
-    title: 'Share your photos',
-    text: 'Upload your favorite moments from the celebration to our shared album.',
-    linkLabel: 'Open photo album',
-    url: '',
-  },
+  // Hidden on the invitation until a title or text is filled in.
+  photoShare: { title: '', text: '', linkLabel: 'Open photo album', url: '' },
 
   ticket: {
-    intro: 'A PERSONAL INVITATION',
-    line1: 'You are invited to celebrate',
+    intro: 'A Personal Invitation',
+    line1: 'Join us as we celebrate',
     line2: '25 Years of Love',
-    line3: 'December 21, 2026 · Garden of Envy',
-    button: 'Kindly RSVP →',
+    line3: 'December 21, 2026',
+    button: 'Kindly RSVP',
   },
 
   story: {
@@ -119,8 +116,8 @@ function fromLegacy(old) {
   };
   if (travel.parking || travel.attire) {
     mapped.gettingThere = [
-      travel.parking ? { label: 'Arrival', title: 'Parking', text: travel.parking } : null,
-      travel.attire ? { label: 'Dress code', title: 'Attire', text: travel.attire } : null,
+      travel.attire ? { label: 'Attire', title: travel.attire, text: '' } : null,
+      travel.parking ? { label: 'Parking & Arrival', title: travel.parking, text: '' } : null,
     ].filter(Boolean);
   }
   return mapped;
