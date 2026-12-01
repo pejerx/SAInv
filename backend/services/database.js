@@ -43,17 +43,56 @@ export const database = {
     return () => supabase.removeChannel(channel);
   },
   async addGuest(guest) {
-    const row = { ...guest, created_at: new Date().toISOString() };
+    const row = { ...guest, created_at: guest.created_at || new Date().toISOString() };
     if (isSupabaseConfigured) {
-      const { data, error } = await supabase.from('guests').insert(row).select().single();
+      // Insert only, without reading the row back: guests may add an RSVP but are not allowed
+      // to read the guest list (row-level security), so `.select()` here would make it fail.
+      const { error } = await supabase.from('guests').insert(row);
       if (error) throw error;
-      return data;
+      return row;
     }
     const rows = read(GUESTS_KEY, []);
     const saved = { ...row, id: crypto.randomUUID() };
     localStorage.setItem(GUESTS_KEY, JSON.stringify([saved, ...rows]));
     emitLocal('guests', [saved, ...rows]);
     return saved;
+  },
+  // Ask the rsvp-confirmation Edge Function to email the guest a confirmation of this RSVP.
+  // Never throws: the RSVP is already saved, so a failed email must not look like a failed RSVP.
+  async sendRsvpConfirmation(partyId) {
+    if (!isSupabaseConfigured || !partyId) return false;
+    try {
+      const { data, error } = await supabase.functions.invoke('rsvp-confirmation', { body: { party_id: partyId } });
+      return !error && Boolean(data?.sent);
+    } catch {
+      return false;
+    }
+  },
+  // Dashboard only: change one guest. The row is read back so a silent "0 rows changed"
+  // (for example an expired sign-in) is reported instead of looking like it worked.
+  async updateGuest(id, patch) {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('guests').update(patch).eq('id', id).select('id');
+      if (error) throw error;
+      if (!data?.length) throw new Error('This guest could not be updated. Please sign in again and retry.');
+      return;
+    }
+    const rows = read(GUESTS_KEY, []).map((g) => (g.id === id ? { ...g, ...patch } : g));
+    localStorage.setItem(GUESTS_KEY, JSON.stringify(rows));
+    emitLocal('guests', rows);
+  },
+  // Dashboard only: permanently remove guests (from the website and the database).
+  async deleteGuests(ids) {
+    if (!ids.length) return;
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('guests').delete().in('id', ids).select('id');
+      if (error) throw error;
+      if (!data?.length) throw new Error('Nothing was deleted. Please sign in again and retry.');
+      return;
+    }
+    const rows = read(GUESTS_KEY, []).filter((g) => !ids.includes(g.id));
+    localStorage.setItem(GUESTS_KEY, JSON.stringify(rows));
+    emitLocal('guests', rows);
   },
   async listGuests() {
     if (!isSupabaseConfigured) return read(GUESTS_KEY, []);

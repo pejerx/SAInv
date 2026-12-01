@@ -39,13 +39,7 @@ export default function HomePage() {
           <Link className="button button-dark" to="/invitation">
             View invitation
           </Link>
-
-          <Link className="button button-outline" to="/rsvp">
-            RSVP now
-          </Link>
         </div>
-
-        <div className="landing-flower">✳</div>
       </section>
 
       <footer className="landing-footer">

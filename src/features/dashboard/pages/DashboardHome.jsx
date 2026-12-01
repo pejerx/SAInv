@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useGuests } from '../../../shared/hooks/useGuests.js';
 import { useInvitation } from '../../../shared/hooks/useInvitation.js';
+import { groupParties } from '../../../shared/utils/parties.js';
 export default function DashboardHome() {
   const { guests, loading } = useGuests();
   const { content } = useInvitation();
-  const attending = guests.filter(g=>g.attending);
-  const headcount = attending.reduce((sum,g)=>sum + Number(g.party_size || 1),0);
-  const stats = [['Guests attending',headcount],['Responses received',guests.length],['Accepted',attending.length],['Declined',guests.length-attending.length]];
+  // One response = one RSVP (a party can hold several guests).
+  const parties = groupParties(guests);
+  const accepted = parties.filter(p=>p.attending).length;
+  const headcount = parties.reduce((sum,p)=>sum + p.size,0);
+  const stats = [['Guests attending',headcount],['Responses received',parties.length],['Accepted',accepted],['Declined',parties.length-accepted]];
   return <div className="page-wrap">
     <div className="page-heading"><div><p className="eyebrow">OVERVIEW</p><h1>Good day, Sherry & Rexie</h1><p className="muted">Here’s what’s happening with your celebration.</p></div><Link to="/invitation" className="your-existing-button-class">VIEW INVITATION</Link></div>
     <section className="stats-grid">{stats.map(([label,value],i)=><article className={`stat-card ${i===0?'stat-featured':''}`} key={label}><span>{label}</span><strong>{loading?'—':value}</strong><small>{i===0?'Including additional guests':'Based on submitted RSVPs'}</small></article>)}</section>

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vite-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "vite-demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "import('vite').then(v=>v.createServer({configFile:'vite.config.js',server:{port:5180,strictPort:true},define:{'import.meta.env.VITE_SUPABASE_URL':'\"\"'}})).then(s=>s.listen()).then(s=>s.printUrls())"],
+      "port": 5180
+    }
+  ]
+}

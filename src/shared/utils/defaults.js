@@ -9,65 +9,91 @@ export const defaultContent = {
   nameTwo: 'Rexie',
   subtitle: '25 Years of Love · A Vow Renewal',
   dateLabel: 'December 21, 2026',
-  ticketCode: 'S&R · 25',
+  intro: 'Together is a beautiful place to be.',
+  ticketCode: 'S & R · 25',
 
   theme: { bg: '#f7f3ed', text: '#34332f', accent: '#b87967' },
 
-  // Files in /public are served from the site root (public/1.png -> /1.png).
+  // Photos live in public/ (public/1.png is served as /1.png).
   images: ['1', '2', '3', '4', '5', '6'].map((id) => `${import.meta.env.BASE_URL}${id}.png`),
 
-  scheduleDate: 'Monday, December 21, 2026',
-  schedule: [
-    { time: '11:00 AM', title: 'Guest Arrival', description: 'Welcome, find your seats and enjoy the celebration.' },
-    { time: '11:30 AM', title: 'Vow Renewal Ceremony', description: 'A special moment as Sherry and Rexie renew their vows.' },
-    { time: '12:00 PM', title: 'Lunch Reception', description: 'A meal shared with family and friends.' },
-    { time: '1:30 PM', title: 'Celebration & Memories', description: 'Cake cutting, games, messages and photographs.' },
-  ],
-
-  venue: { name: 'Garden of Envy', address: 'Cebu City, Philippines', mapUrl: '' },
-
-  partyTitle: 'Our Wedding Party',
-  partyIntro: 'Meet the people who make this celebration even more special.',
-  party: [
-    { name: 'Add name', text: 'Maid of Honor' },
-    { name: 'Add name', text: 'Bridesmaid' },
-  ],
-
-  gettingThere: [
-    { label: 'Arrival', title: 'Parking', text: 'Please coordinate with the venue for parking assistance.' },
-    { label: 'Dress code', title: 'Attire', text: 'Semi-formal attire' },
-  ],
-
-  faqTitle: 'Frequently Asked Questions',
-  faqIntro: 'Good to know before the big day.',
-  faqs: [
-    { q: 'What time should I arrive?', a: 'Please arrive by 11:00 AM.' },
-    { q: 'Can I bring a guest?', a: 'Please follow the guest count confirmed in your invitation.' },
-  ],
-
-  photoShare: {
-    title: 'Share your photos',
-    text: 'Upload your favorite moments from the celebration to our shared album.',
-    linkLabel: 'Open photo album',
-    url: '',
+  // Which part of each hero photo stays inside its arch (left-right %, top-bottom %), so the
+  // couple is centred. Keyed by file name; photos not listed here are centred.
+  imageFocus: {
+    '1.png': '45% 50%',
+    '2.png': '40% 50%',
+    '3.png': '56% 50%',
+    '4.png': '56% 50%',
+    '5.png': '47% 50%',
+    '6.png': '2% 50%',
   },
 
+  // Framed portrait of the celebrants shown before the closing; position = which part of the photo stays in the frame.
+  couplePhoto: `${import.meta.env.BASE_URL}6.png`,
+  couplePhotoPosition: '0% 50%',
+
+  scheduleDate: 'December 21, 2026',
+  schedule: [
+    { time: '11:00 AM – 11:20 AM', title: 'Guest Arrival & Seating', description: 'Welcome and seating of guests.' },
+    { time: '11:20 AM', title: 'Processional & Wedding Vow Renewal', description: 'Entrance of the wedding participants, followed by the renewal of vows, ring exchange, blessing, and declaration.' },
+    { time: '12:00 PM', title: 'Lunch', description: 'Enjoy lunch and celebrate with family and friends.' },
+    { time: '1:00 PM', title: 'Group Photo Session', description: 'Guests will be called by table for their group photos with the couple.' },
+    { time: '1:35 PM', title: 'Anniversary Celebration', description: 'Couple’s anniversary dance and cake-cutting ceremony.' },
+    { time: '1:55 PM', title: 'Intermission & Entertainment', description: 'Special song performances and entertainment.' },
+    { time: '2:00 PM', title: 'Games & Special Messages', description: 'Fun games, interactive activities, and heartfelt messages from family and friends.' },
+    { time: '2:50 PM – 3:00 PM', title: 'Closing & Thank You Message', description: 'A message of gratitude from the couple, followed by the closing remarks.' },
+  ],
+
+    // lat / lng = exact map position of the pin (The Gallery, Pope John Paul II Ave).
+  venue: {
+    name: 'Garden of Envy',
+    address: 'The Gallery, Pope John Paul II Avenue, Mabolo, Cebu City',
+    mapUrl: '',
+    lat: 10.32416,
+    lng: 123.90934,
+  },
+
+    gettingThere: [
+    // "Attire" shows under Event Details; every other entry becomes a card under the map.
+    { label: 'Attire', title: 'Semi-Formal Attire', text: '(Peach and Coral)' },
+    { label: 'From the city', title: 'Labangon', text: 'Labangon (2 rides): Ride a 09C, 09F, 09G, 10F, 10M, or 11A jeepney heading to Colon Street, E-Mall, or Osmeña Blvd.' },
+    // A card whose label/title mentions driving or a car shows the "Get Directions" button (Google Maps).
+    { label: 'By private car', title: 'Drive There', text: 'Bringing your own car? Tap below for turn-by-turn directions to the venue on Google Maps.' },
+    { label: 'Taxis or rides', title: 'Book your return trip', text: 'Local transport can be limited after the celebration, so arrange your return journey or designated driver in advance.' },
+  ],
+
+  // Colour swatches shown under "Attire" in Event Details (what guests can wear).
+  attireColors: ['#ffded7', '#fec4b0', '#feb5a2', '#fd9e90', '#fa9486'],
+
+  faqTitle: 'Frequently Asked Questions',
+  faqIntro: '',
+    faqs: [
+    { q: 'What if I can no longer attend after confirming my RSVP?', a: 'We completely understand that unexpected circumstances may arise. Please let us know as soon as possible so we can update our guest arrangements.' },
+    { q: 'What time should I arrive?', a: 'Preferably 10 minutes before the program starts, as you will be guided to your seat.' },
+    { q: 'What if I have food allergies or dietary restrictions?', a: 'Please let us know in advance if you have any food allergies or special dietary requirements so we can check with the venue regarding possible arrangements.' },
+    { q: 'Is there a designated parking area at the venue?', a: 'For guests bringing their own vehicles, we recommend coordinating with the venue regarding available parking spaces and any parking arrangements before the event.' },
+  ],
+
+  // Hidden on the invitation until a title or text is filled in.
+  photoShare: { title: '', text: '', linkLabel: 'Open photo album', url: '' },
+
+    // Event Details card: line1 = names on top, intro = small line, line2 = big title, line3 = invitation text
   ticket: {
-    intro: 'A PERSONAL INVITATION',
-    line1: 'You are invited to celebrate',
-    line2: '25 Years of Love',
-    line3: 'December 21, 2026 · Garden of Envy',
-    button: 'Kindly RSVP →',
+    intro: 'A Special Celebration',
+    line1: 'Rexie & Sherry',
+    line2: 'You are Invited',
+    line3: 'Join us as we celebrate 25 years of love and commitment with a wedding vow renewal and Silver Wedding Anniversary.',
+    button: 'Kindly RSVP',
   },
 
   story: {
     title: 'Our Story',
-    text: 'Twenty-five years of memories, laughter, challenges and love have brought us here. We would be honored to celebrate this milestone with the people who have been part of our journey.',
+        text: "Every love story has a beginning, and theirs started when Rexie and Sherry were young neighbors, never knowing that fate had already written something special for them. What began as a simple connection slowly blossomed into a love that would grow stronger with time.\n\nThrough the years, they shared countless memories, celebrated life's happiest moments, and faced challenges that tested their strength and commitment. Like every journey, theirs was not always easy, but every obstacle taught them the value of patience, understanding, and choosing each other every day. Together, they built a life filled with love, laughter, family, and unforgettable memories.\n\nToday, after 25 beautiful years, their story stands as a reminder that true love is not about having a perfect journey, but about walking through life hand in hand, no matter what comes their way. And now, with grateful hearts, they look forward to celebrating not just the years they've shared, but the many more memories still waiting to be made.",
   },
 };
 
 export const defaultRsvp = {
-  open: true, title: 'Kindly RSVP', intro: 'Please let us know if you can celebrate with us.', deadlineText: 'Kindly respond before December 10, 2026.',
+  open: true, title: 'Kindly RSVP', intro: 'Please let us know if you can celebrate with us.', deadlineText: 'Kindly respond before December 18, 2026.',
   attendingLabel: 'Joyfully accepts', declineLabel: 'Regretfully declines', submitText: 'Send RSVP',
   successTitle: 'Thank you!', successMessage: 'Your response has been received. We look forward to celebrating with you.',
   closedMessage: 'The RSVP period has closed. Thank you for your understanding.',
@@ -119,8 +145,8 @@ function fromLegacy(old) {
   };
   if (travel.parking || travel.attire) {
     mapped.gettingThere = [
-      travel.parking ? { label: 'Arrival', title: 'Parking', text: travel.parking } : null,
-      travel.attire ? { label: 'Dress code', title: 'Attire', text: travel.attire } : null,
+      travel.attire ? { label: 'Attire', title: travel.attire, text: '' } : null,
+      travel.parking ? { label: 'Parking & Arrival', title: travel.parking, text: '' } : null,
     ].filter(Boolean);
   }
   return mapped;
