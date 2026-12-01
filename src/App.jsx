@@ -10,6 +10,7 @@ import LoginPage from './features/dashboard/pages/LoginPage.jsx';
 import DashboardLayout from './features/dashboard/components/DashboardLayout.jsx';
 import DashboardHome from './features/dashboard/pages/DashboardHome.jsx';
 import GuestListPage from './features/dashboard/pages/GuestListPage.jsx';
+import EmailInvitePage from './features/dashboard/pages/EmailInvitePage.jsx';
 
 import EditInvitation from './features/dashboard/pages/EditInvitation.jsx';
 import InvitationPage from './features/invitation/pages/InvitationPage.jsx';
@@ -63,6 +64,7 @@ export default function App() {
               <Route path="guests" element={<GuestListPage />} />
               <Route path="rsvp" element={<RsvpSettingsPage />} />
               <Route path="invitation" element={<EditInvitation />} />
+              <Route path="email" element={<EmailInvitePage />} />
             </Route>
 
             {/* Unknown routes go to homepage, not the intro */}

@@ -240,8 +240,7 @@ function Countdown({ date }) {
 
   return (
     <Reveal>
-      <div className="cd" role="timer" aria-label={isToday ? 'Today is the day!' : `${units[0].value} days to go`}>
-        <p className="sec-eyebrow cd-eyebrow"><span>Countdown to our celebration</span></p>
+      <div className="cd" role="timer" aria-label={isToday ? 'Today is the day!' : `Countdown to our celebration: ${units[0].value} days to go`}>
         {isToday ? (
           <p className="cd-today">Today is the day!</p>
         ) : (
@@ -343,8 +342,6 @@ function EventDetails({ c, tone }) {
                     </div>
                   )}
                 </div>
-
-                <Flourish />
               </div>
             </div>
           </div>

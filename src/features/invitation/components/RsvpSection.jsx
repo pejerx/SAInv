@@ -1,11 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from './Reveal.jsx';
 import {
-  IconUser, IconPlus, IconClose, IconMail, IconCalendarCheck, IconUsers, IconUtensils, IconMessage, IconSend,
+  IconUser, IconPlus, IconClose, IconMail, IconCalendarCheck, IconUsers, IconUtensils, IconMessage, IconSend, IconHeart,
 } from './InvitationParts.jsx';
 import { useInvitation } from '../../../shared/hooks/useInvitation.js';
 import { database } from '../../../../backend/services/database.js';
+import { newPartyId } from '../../../shared/utils/parties.js';
 
 // One question of the form: round icon, label (+ small help text), then the answer fields.
 function Row({ icon, title, help, children }) {
@@ -38,7 +39,21 @@ export default function RsvpSection({ tone }) {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | done
   const [error, setError] = useState('');
+  const [mailedTo, setMailedTo] = useState(''); // set once the confirmation email has been sent
   const savedCount = useRef(0); // guests already saved, so a retry never creates duplicates
+  const [partyId] = useState(newPartyId); // shared by every guest in this RSVP (grouped in the guest list)
+  const shell = useRef(null);
+
+  // The thank-you message is much shorter than the form, so the page would otherwise jump
+  // past the RSVP card to the next section. Bring the top of the card back into view.
+  useEffect(() => {
+    if (status !== 'done' || !shell.current) return;
+    const top = shell.current.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: window.scrollY + top - 24, behavior: reduce ? 'instant' : 'smooth' });
+    }
+  }, [status]);
 
   const maxGuests = config.askPartySize ? Math.max(1, Number(config.maxPartySize) || 1) : 1;
   const visibleGuests = attending ? guests : guests.slice(0, 1);
@@ -59,6 +74,7 @@ export default function RsvpSection({ tone }) {
 
     const people = attending ? names.slice(0, maxGuests) : names.slice(0, 1);
     setStatus('sending');
+    const sentAt = Date.now();
     try {
       for (let i = savedCount.current; i < people.length; i += 1) {
         await database.addGuest({
@@ -70,10 +86,15 @@ export default function RsvpSection({ tone }) {
           meal: attending && config.askMeal ? meal || null : null,
           dietary: attending && config.askDietary ? dietary || null : null,
           message: config.askMessage && i === 0 ? message || null : null,
+          party_id: partyId,
+          created_at: new Date(sentAt + i).toISOString(), // 1 ms apart, so the guests keep the order they were typed in
         });
         savedCount.current = i + 1;
       }
       setStatus('done');
+      if (config.askEmail && email.trim()) {
+        database.sendRsvpConfirmation(partyId).then((sent) => { if (sent) setMailedTo(email.trim()); });
+      }
     } catch (err) {
       setStatus('idle');
       setError(err.message || 'Unable to submit your RSVP. Please try again.');
@@ -86,9 +107,24 @@ export default function RsvpSection({ tone }) {
   } else if (status === 'done') {
     body = (
       <div className="rv-done">
-        <span className="rv-check">✓</span>
-        <h3>{config.successTitle}</h3>
-        <p>{config.successMessage}</p>
+        {attending ? (
+          <>
+            <span className="rv-check">✓</span>
+            <h3>{config.successTitle}</h3>
+            <p>{config.successMessage}</p>
+          </>
+        ) : (
+          <>
+            <span className="rv-check"><IconHeart size={22} /></span>
+            <h3>We&rsquo;ll miss you</h3>
+            <p>Thank you for letting us know. You&rsquo;ll be in our hearts on our special day.</p>
+          </>
+        )}
+        {mailedTo && (
+          <p className="rv-mailed" role="status">
+            <IconMail size={16} /> A confirmation email is on its way to <b>{mailedTo}</b>.
+          </p>
+        )}
       </div>
     );
   } else {
@@ -105,6 +141,19 @@ export default function RsvpSection({ tone }) {
               </button>
             </div>
           </Row>
+
+          {!attending && (
+            <div className="rv-sad" role="status">
+              <span className="rv-sad-icon" aria-hidden="true"><IconHeart size={24} /></span>
+              <div>
+                <p className="rv-sad-title">We&rsquo;re sad you won&rsquo;t make it</p>
+                <p className="rv-sad-text">
+                  We&rsquo;ll truly miss celebrating with you, but we completely understand.
+                  Please still send your reply below, and feel free to leave us a little message.
+                </p>
+              </div>
+            </div>
+          )}
 
           <Row
             icon={<IconUsers />}
@@ -177,8 +226,8 @@ export default function RsvpSection({ tone }) {
           {error && <p className="rv-error" role="alert">{error}</p>}
 
           <div className="rv-send">
-            <button className="rv-submit" type="submit">
-              <IconSend size={20} />
+            <button className={`rv-submit${status === 'sending' ? ' is-busy' : ''}`} type="submit" aria-busy={status === 'sending'}>
+              {status === 'sending' ? <span className="rv-spin" aria-hidden="true" /> : <IconSend size={20} />}
               <span>{status === 'sending' ? 'Sending…' : config.submitText}</span>
             </button>
           </div>
@@ -193,7 +242,7 @@ export default function RsvpSection({ tone }) {
       <div className="band-inner rv-inner">
         <Reveal>
           {/* a stationery card: raised tab at the top centre, scooped corners, soft shadow */}
-          <div className="rv-shell">
+          <div className="rv-shell" ref={shell}>
             <div className="rv-paper" aria-hidden="true"><span className="rv-tab" /></div>
             <div className="rv-content">
               <header className="rv-head">

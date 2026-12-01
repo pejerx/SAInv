@@ -9,6 +9,7 @@ export default function DashboardLayout() {
     ['/dashboard/rsvp', '✉', 'RSVP customization'],
     ['/dashboard/guests', '☷', 'Guest list'],
     ['/dashboard/invitation', '✧', 'Digital invitation'],
+    ['/dashboard/email', '❀', 'Invitation email'],
   ];
   return <div className="dashboard-shell">
     <aside className="sidebar">

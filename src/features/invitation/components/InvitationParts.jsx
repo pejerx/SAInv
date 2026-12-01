@@ -93,6 +93,9 @@ export const IconUtensils = (p) => (
 export const IconMessage = (p) => (
   <Svg {...p}><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 20l.9-3.6C4.4 15 3.5 13.1 3.5 11c0-3.9 3.8-7 8.5-7z" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeWidth="2.2" /></Svg>
 );
+export const IconHeart = (p) => (
+  <Svg {...p}><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" /></Svg>
+);
 export const IconSend = (p) => (
   <Svg {...p}><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l4.5-4.5" /></Svg>
 );

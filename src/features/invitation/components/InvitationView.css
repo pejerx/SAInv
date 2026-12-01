@@ -179,20 +179,20 @@
   .invite .has-art .evx-frame{display:flex;align-items:center;aspect-ratio:1672 / 941;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 18px 26px color-mix(in srgb,var(--accent) 20%,transparent))}
   .invite .has-art .evx-frame:before,.invite .has-art .evx-body:before,.invite .has-art .evx-bloom{display:none}
   .invite .has-art .evx-art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
-  .invite .has-art .evx-body{padding:7.6cqw 12cqw 4cqw}
+  .invite .has-art .evx-body{padding:6.4cqw 12cqw 7cqw}
   .invite .has-art .flourish{width:17cqw;margin-top:.3cqw}
   .invite .has-art .evx-names{font-size:1.4cqw}
   .invite .has-art .evx-kicker{margin-top:.4cqw;gap:1.2cqw;font-size:max(.92cqw,10.5px)}
   .invite .has-art .evx-kicker:before,.invite .has-art .evx-kicker:after{width:7cqw}
-  .invite .has-art .evx-script{margin-top:.2cqw;font-size:6.1cqw}
-  .invite .has-art .evx-lead{max-width:48cqw;margin-top:.8cqw;font-size:1.6cqw;line-height:1.25}
-  .invite .has-art .evx-facts{max-width:74cqw;margin-top:2cqw}
+  .invite .has-art .evx-script{margin-top:.2cqw;font-size:5.6cqw}
+  .invite .has-art .evx-lead{max-width:50cqw;margin-top:.7cqw;font-size:1.5cqw;line-height:1.25}
+  .invite .has-art .evx-facts{max-width:74cqw;margin-top:1.7cqw}
   .invite .has-art .evx-fact{padding:0 1cqw}
   .invite .has-art .evx-badge{width:4.3cqw;height:4.3cqw;box-shadow:0 0 0 .45cqw color-mix(in srgb,var(--accent) 7%,transparent)}
   .invite .has-art .evx-label{margin:.9cqw -.3em .1cqw 0;font-size:max(.86cqw,10px)}
   .invite .has-art .evx-value{font-size:1.85cqw}
   .invite .has-art .evx-sub{margin-top:.2cqw;font-size:1.08cqw;line-height:1.35}
-  .invite .has-art .evx-strip{max-width:60cqw;margin:1.7cqw auto .4cqw;border-radius:1.1cqw}
+  .invite .has-art .evx-strip{max-width:60cqw;margin:1.5cqw auto 0;border-radius:1.1cqw}
   .invite .has-art .evx-note{gap:1.2cqw;padding:1.1cqw 1.7cqw}
   .invite .has-art .evx-note-title{font-size:1.3cqw}
   .invite .has-art .evx-note-text{margin-top:.1cqw;font-size:1.05cqw;line-height:1.42}
@@ -269,8 +269,21 @@
 .invite .rv-submit{display:inline-flex;align-items:center;gap:14px;flex:none;padding:17px clamp(34px,6vw,58px);border:0;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#eaa57f),color-mix(in srgb,var(--accent) 88%,#7d3e2a));color:#fff;font-size:.9rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:filter .2s}
 .invite .rv-submit:hover{filter:brightness(1.05)}
 .invite .rv-submit:disabled{opacity:.55;cursor:not-allowed}
+.invite .rv-submit.is-busy:disabled{opacity:.9;cursor:progress}
+.invite .rv-spin{flex:none;width:20px;height:20px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rv-turn .75s linear infinite}
+@keyframes rv-turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.invite .rv-spin{animation-duration:2s}}
+.invite .rv-done{animation:rv-sad-in .45s ease-out}
+.invite .rv-done .rv-mailed{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-size:.85rem;overflow-wrap:anywhere;animation:rv-sad-in .45s ease-out}
+.invite .rv-done .rv-mailed b{font-weight:600}
 .invite .rv-error{margin:16px 0 0;text-align:center;color:#a33e36;font-size:.85rem}
 .invite .rv-note{margin:12px 0 0;text-align:center;font-size:.75rem;color:var(--muted-c)}
+/* shown when the guest picks "Regretfully declines" */
+.invite .rv-sad{display:flex;align-items:center;gap:18px;margin:18px 0 0;padding:18px 24px;border-radius:20px;background:color-mix(in srgb,var(--accent) 10%,#fff6f1);border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);animation:rv-sad-in .4s ease}
+.invite .rv-sad-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:#fffdfb;color:var(--accent);box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 16%,transparent)}
+.invite .rv-sad-title{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.5rem;line-height:1.2;color:color-mix(in srgb,var(--accent) 88%,var(--text))}
+.invite .rv-sad-text{margin:4px 0 0;font-size:.9rem;line-height:1.55;color:var(--muted-c)}
+@keyframes rv-sad-in{from{opacity:0;transform:translateY(-6px)}}
 .invite .rv-done{text-align:center;margin-top:28px;padding:30px 10px 4px;border-top:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
 .invite .rv-done h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;margin:12px 0 6px}
 .invite .rv-done p{margin:0;color:var(--muted-c)}
@@ -278,7 +291,7 @@
 
 /* ---------- Countdown (sits above the Event Details heading) ---------- */
 .invite .cd{margin:0 auto clamp(60px,8vw,90px);text-align:center}
-.invite .cd-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,24px);max-width:600px;margin:24px auto 0}
+.invite .cd-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,24px);max-width:600px;margin:0 auto}
 .invite .cd-box{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1 / .84;border-radius:clamp(14px,2.2vw,24px);background:linear-gradient(180deg,#fffaf7,color-mix(in srgb,var(--accent) 7%,#fff7f2));border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 17%,transparent),0 1px 2px color-mix(in srgb,var(--accent) 14%,transparent)}
 .invite .cd-num{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:color-mix(in srgb,var(--accent) 88%,var(--text));animation:cd-in .45s ease}
 .invite .cd-label{margin:clamp(6px,1vw,10px) -.24em 0 0;font-size:clamp(.56rem,1.3vw,.76rem);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
@@ -352,7 +365,7 @@
   .invite .evx-band{padding:66px 16px 90px}
   .invite .evx-sprig{opacity:.22}
   .invite .evx-sprig.s2,.invite .evx-sprig.s4{display:none}
-  .invite .evx{margin-top:40px}
+  .invite .evx{margin-top:68px}
   .invite .evx-frame:before{transform:rotate(-1deg) translate(4px,10px)}
   .invite .evx{--bloom-w:min(52vw,220px)}
   .invite .evx-bloom.tl{left:-14px;top:calc(var(--bloom-w) * -.3)}
@@ -376,9 +389,7 @@
   .invite .evx-note+.evx-note{border-left:0;border-top:1px solid var(--line)}
   .invite{--couple-w:116vw}
   .invite .cd{margin-bottom:56px}
-  .invite .cd-eyebrow{gap:12px;letter-spacing:.22em;font-size:.64rem;white-space:nowrap}
-  .invite .cd-eyebrow:before,.invite .cd-eyebrow:after{width:22px}
-  .invite .cd-boxes{gap:8px;margin-top:20px}
+  .invite .cd-boxes{gap:8px}
   .invite .cd-box{aspect-ratio:auto;padding:14px 2px 12px;border-radius:14px}
   .invite .rv-shell{--tab-h:38px;--scoop:20px}
   .invite .rv-tab{width:78%}
@@ -397,6 +408,9 @@
   .invite .rv-field{grid-column:1 / -1}
   .invite .rv-pills{gap:10px}
   .invite .rv-pill{flex:1 1 100%;padding:12px 18px;font-size:.95rem}
+  .invite .rv-sad{align-items:flex-start;gap:14px;padding:16px 16px 16px 14px}
+  .invite .rv-sad-icon{width:42px;height:42px}
+  .invite .rv-sad-title{font-size:1.3rem}
   .invite .rv-send{gap:12px;margin-top:28px}
   .invite .rv-submit{padding:16px 30px;gap:10px;letter-spacing:.22em;font-size:.82rem}
   .invite .faqx-item{grid-template-columns:48px 1fr;column-gap:12px}

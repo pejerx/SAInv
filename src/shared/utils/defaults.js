@@ -93,7 +93,7 @@ export const defaultContent = {
 };
 
 export const defaultRsvp = {
-  open: true, title: 'Kindly RSVP', intro: 'Please let us know if you can celebrate with us.', deadlineText: 'Kindly respond before December 10, 2026.',
+  open: true, title: 'Kindly RSVP', intro: 'Please let us know if you can celebrate with us.', deadlineText: 'Kindly respond before December 18, 2026.',
   attendingLabel: 'Joyfully accepts', declineLabel: 'Regretfully declines', submitText: 'Send RSVP',
   successTitle: 'Thank you!', successMessage: 'Your response has been received. We look forward to celebrating with you.',
   closedMessage: 'The RSVP period has closed. Thank you for your understanding.',
