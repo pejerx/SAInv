@@ -19,10 +19,7 @@ function eventFacts(content) {
   const date = Number.isNaN(parsed.getTime())
     ? content.dateLabel
     : parsed.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const schedule = content.schedule || [];
-  const start = (schedule[0]?.time || '').split(/[–-]/)[0].trim();
-  const end = (schedule.at(-1)?.time || '').split(/[–-]/).pop().trim();
-  const time = start && end && start !== end ? `${start} – ${end}` : start;
+  const time = content.eventTime || ''; // the Event Details time, not taken from the Schedule
   const venue = content.venue || {};
   return { date, time, venueName: venue.name || '', venueAddress: venue.address || '' };
 }

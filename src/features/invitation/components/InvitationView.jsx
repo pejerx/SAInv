@@ -7,6 +7,7 @@ import {
   SectionHead, Flourish, Sprig,
   IconCalendar, IconClock, IconPin, IconBus, IconCar, IconTaxi, IconShirt, IconPalette, IconRings, IconChevron,
 } from './InvitationParts.jsx';
+import { isAttire } from '../../../shared/utils/defaults.js';
 import './InvitationView.css';
 
 // ---------------------------------------------------------------------------
@@ -26,25 +27,6 @@ function toRoman(number) {
   return out;
 }
 
-// "11:00 – 11:20 AM" -> "11:00 AM"
-function startTime(text = '') {
-  const clock = text.match(/\d{1,2}(?::\d{2})?/);
-  if (!clock) return '';
-  const meridiem = text.match(/AM|PM/i);
-  return meridiem ? `${clock[0]} ${meridiem[0].toUpperCase()}` : clock[0];
-}
-
-// Entries of "Getting there" about clothing are shown under Event Details, the rest are route cards.
-// "11:00 AM" … "2:50 – 3:00 PM"  ->  "11:00 AM – 3:00 PM"
-function eventTime(schedule = []) {
-  const start = startTime(schedule[0]?.time);
-  const lastParts = (schedule[schedule.length - 1]?.time || '').split(/\s*[–—-]\s*/);
-  const end = lastParts.length > 1 ? startTime(lastParts[lastParts.length - 1]) : '';
-  return start && end && end !== start ? `${start} – ${end}` : start;
-}
-
-// Entries of "Getting there" about clothing are shown under Event Details, the rest are route cards.
-const isAttire = (route) => /attire|dress/i.test(`${route.label} ${route.title}`);
 // A route card about driving ("Drive There", "By private car"…) gets the Get Directions button.
 const isDrive = (route) => /\bdriv|\bcar\b|own vehicle|private/i.test(`${route.label} ${route.title}`);
 function routeIcon(route) {
@@ -58,7 +40,7 @@ function routeIcon(route) {
 const ASSET = import.meta.env.BASE_URL;
 
 // ---------------------------------------------------------------------------
-// 1. HERO (unchanged)
+// 1. HERO
 // ---------------------------------------------------------------------------
 
 function Hero({ c }) {
@@ -198,7 +180,7 @@ function GettingThere({ c, tone }) {
 }
 
 // ---------------------------------------------------------------------------
-// 6a. COUNTDOWN (live, ticks every second; "Today is the day!" on the day itself)
+// 3a. COUNTDOWN (live, ticks every second; "Today is the day!" on the day itself)
 // ---------------------------------------------------------------------------
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -260,7 +242,7 @@ function Countdown({ date }) {
 }
 
 // ---------------------------------------------------------------------------
-// 6b. EVENT DETAILS
+// 3b. EVENT DETAILS (edited in Dashboard > Digital invitation > Event Details)
 // ---------------------------------------------------------------------------
 
 function EventDetails({ c, tone }) {
@@ -271,7 +253,7 @@ function EventDetails({ c, tone }) {
 
   const facts = [
     { icon: <IconCalendar />, label: 'Date', value: c.scheduleDate || c.dateLabel },
-    { icon: <IconClock />, label: 'Time', value: eventTime(c.schedule) },
+    { icon: <IconClock />, label: 'Time', value: c.eventTime }, // typed in on its own, not taken from the Schedule
     { icon: <IconPin />, label: 'Venue', value: venue.name, sub: venue.address },
   ].filter((fact) => fact.value);
 
@@ -352,7 +334,7 @@ function EventDetails({ c, tone }) {
 }
 
 // ---------------------------------------------------------------------------
-// 7. PROGRAM FLOW
+// 4. SCHEDULE
 // ---------------------------------------------------------------------------
 
 function Flow({ c, tone }) {
@@ -384,7 +366,7 @@ function Flow({ c, tone }) {
 }
 
 // ---------------------------------------------------------------------------
-// 8. FAQ
+// 7. FAQ  (6. RSVP lives in RsvpSection.jsx)
 // ---------------------------------------------------------------------------
 
 function Faq({ c, tone }) {
@@ -426,7 +408,7 @@ function Faq({ c, tone }) {
 }
 
 // ---------------------------------------------------------------------------
-// 9. SHARE PHOTOS (shown only when filled in the editor)
+// 8. SHARE PHOTOS (shown only when filled in the editor)
 // ---------------------------------------------------------------------------
 
 function PhotoShare({ c, tone }) {
@@ -450,7 +432,7 @@ function PhotoShare({ c, tone }) {
 }
 
 // ---------------------------------------------------------------------------
-// 9b. THE CELEBRANTS: a framed portrait that overlaps the section above and the closing
+// 9. THE CELEBRANTS: a framed portrait that overlaps the section above and the closing
 // ---------------------------------------------------------------------------
 
 function Couple({ c }) {

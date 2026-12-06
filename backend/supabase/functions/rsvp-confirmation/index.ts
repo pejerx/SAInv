@@ -50,11 +50,9 @@ function eventFacts(c: Content) {
   const date = Number.isNaN(parsed.getTime())
     ? String(c.dateLabel || '')
     : parsed.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const schedule = Array.isArray(c.schedule) ? c.schedule : [];
-  const start = String(schedule[0]?.time || '').split(/[–-]/)[0].trim();
-  const end = String(schedule.at(-1)?.time || '').split(/[–-]/).pop()?.trim() || '';
-  // Fall back to the invitation's default details when the dashboard has not saved them.
-  const time = (start && end && start !== end ? `${start} – ${end}` : start) || '11:00 AM – 3:00 PM';
+  // The time typed under Event Details (not taken from the Schedule); the invitation's
+  // default details are used when the dashboard has not saved them.
+  const time = String(c.eventTime || '').trim() || '11:00 AM – 3:00 PM';
   const venue = c.venue || {};
   return {
     date,

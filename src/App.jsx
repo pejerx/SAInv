@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import { AuthProvider } from './shared/context/AuthContext.jsx';
@@ -11,13 +10,11 @@ import DashboardLayout from './features/dashboard/components/DashboardLayout.jsx
 import DashboardHome from './features/dashboard/pages/DashboardHome.jsx';
 import GuestListPage from './features/dashboard/pages/GuestListPage.jsx';
 import EmailInvitePage from './features/dashboard/pages/EmailInvitePage.jsx';
-
 import EditInvitation from './features/dashboard/pages/EditInvitation.jsx';
+import RsvpSettingsPage from './features/dashboard/pages/RsvpSettingsPage.jsx';
+
 import InvitationPage from './features/invitation/pages/InvitationPage.jsx';
 import InvitationIntro from './features/invitation/components/InvitationIntro.jsx';
-
-import RsvpPage from './features/rsvp/pages/RsvpPage.jsx';
-import RsvpSettingsPage from './features/rsvp/pages/RsvpSettingsPage.jsx';
 
 function Protected({ children }) {
   const { session, loading, demo } = useAuth();
@@ -52,8 +49,8 @@ export default function App() {
             {/* Actual digital invitation */}
             <Route path="/invitation" element={<InvitationPage />} />
 
-            {/* RSVP */}
-            <Route path="/rsvp" element={<RsvpPage />} />
+            {/* Old RSVP link: the RSVP form now lives inside the invitation */}
+            <Route path="/rsvp" element={<Navigate to={{ pathname: '/invitation', hash: '#rsvp' }} replace />} />
 
             {/* Admin login */}
             <Route path="/login" element={<LoginPage />} />
