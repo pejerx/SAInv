@@ -39,7 +39,7 @@
 }
 .invite .band-inner{max-width:860px;margin:0 auto}
 .invite .band-inner.narrow{max-width:720px}
-.invite .band-flush{padding:0}
+
 .invite .center-block{text-align:center}
 
 /* the 4 warm tones, all mixed from the editor colours (--band-bg is also used by the map fades) */
